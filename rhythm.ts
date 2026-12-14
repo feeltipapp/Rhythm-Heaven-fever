@@ -67,10 +67,10 @@ function installInput() {
     input.onButtonPressed(Button.B, function () {
         rawDown(2)
     })
-    input.onButtonReleased(Button.A, function () {
+    control.onEvent(EventBusSource.MICROBIT_ID_BUTTON_A, EventBusValue.MICROBIT_BUTTON_EVT_UP, function () {
         rawUp(3)
     })
-    input.onButtonReleased(Button.B, function () {
+    control.onEvent(EventBusSource.MICROBIT_ID_BUTTON_B, EventBusValue.MICROBIT_BUTTON_EVT_UP, function () {
         rawUp(4)
     })
 }
