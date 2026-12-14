@@ -112,6 +112,16 @@ column to its dispatch chain as each `colN.ts` lands.
 | Love Rap | 110 BPM | Copy MC Adore's phrase back at her | **A** one beat after each phrase |
 | Remix 6 | 130 BPM | Carnival medley of Set 6 | Same four mechanics, in the original game order |
 
+### Column 7 — Set 7
+
+| Game | Tempo | Original mechanic | On the micro:bit |
+| --- | --- | --- | --- |
+| Tap Troupe | 120 BPM | Tap on the beat, then an alternate rhythm after "re-a-dy!" | **A** to tap; the third tap of "tap, tap, tap!" lands back on the beat |
+| Shrimp Shuffle | 120 BPM | "1, 2, 3" hops, "A, B, C" leaps back | **A** on each count, **A+B** on "C"; the "hmm!" cue means wait a beat |
+| Cheer Readers | 120 BPM | Flip the book on the last word of each cheer | **A** on the last word, hold **A+B** on "it's" and open on "on!" |
+| Karate Man | 130 BPM | Punch pots, "hit 3!", the offbeat "!!" pot, and the barrel combo | **A** per pot, hold **A+B** from "pa" and release on "POW" |
+| Remix 7 | 130 BPM | Space medley of Set 7 | Same four mechanics, in the original game order |
+
 ## Files
 
 | File | What is in it |
