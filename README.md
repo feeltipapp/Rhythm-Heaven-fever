@@ -72,6 +72,16 @@ column to its dispatch chain as each `colN.ts` lands.
 | Monkey Watch | 160 BPM | Yellow monkeys on every other beat, the purple pair on two offbeats | **A** for the high-five; the "ooki oo ki ki" cue means two offbeat slaps |
 | Remix 2 | 151 BPM | Hard-rock medley of Set 2 | Same four mechanics, in the original game order |
 
+### Column 3 — Set 3
+
+| Game | Tempo | Original mechanic | On the micro:bit |
+| --- | --- | --- | --- |
+| Working Dough | 125 BPM | Simon says with fuel orbs: small orbs, big brown orbs, phrases of 4–7 | **A** for a small orb, **A+B** for a big one, copying the coworker |
+| Built to Scale | 140 → 100 BPM | Take the peg, then launch it into the rolling plates | Take with **A** (twice from the right, once from the left), launch with **A+B**; the factory slows down mid-song |
+| Air Rally | 115 BPM | Rally the birdie back every other beat; the cat's "bah-bom bom bom" means wait three beats | Swing **A**; the three-note signal sets up a longer return |
+| Figure Fighter | 140 BPM | Pump the doll on each punch: jab, "one-two", "go go go" | **A** on every punch; combos add the offbeat and a third hit |
+| Remix 3 | 130 BPM | Kitchen-themed medley of Set 3 | Same four mechanics, in the original game order |
+
 ## Files
 
 | File | What is in it |

@@ -511,6 +511,14 @@ function finishPlay(): number {
 
 /* Runs the drawing loop of a chart and grades it. */
 function runScene(base: number, last: number): number {
+    playSteps(base, last)
+    playing = false
+    waitTo(at(last) + 250)
+    return finishPlay()
+}
+
+/* Just the clock + drawing loop, for charts that change tempo. */
+function playSteps(base: number, last: number) {
     let s = base
     while (s < last) {
         waitStep(s)
@@ -519,7 +527,4 @@ function runScene(base: number, last: number): number {
         drawScene(s, base)
         s += 1
     }
-    playing = false
-    waitTo(at(last) + 250)
-    return finishPlay()
 }
