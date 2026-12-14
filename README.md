@@ -49,8 +49,9 @@ else is a miss; stray presses cost a little too. The chart is then scored 0–10
 | 9 | Love Rap 2, Cheer Readers 2, Hole in One 2, Screwbot Factory 2 | Remix 9 |
 | 10 | Figure Fighter 2, Micro-Row 2, Packing Pests 2, Karate Man 2 | Remix 10 |
 
-Columns are shipped one commit at a time; `screens.ts` bumps `COLS` and adds the
-column to its dispatch chain as each `colN.ts` lands.
+The ten columns were added one commit at a time, Column 1 first, so the history
+reads like the game's own unlock order. Each commit adds a `colN.ts`, bumps
+`COLS` in `screens.ts` and adds that column to its dispatch chain.
 
 ### Column 1 — Set 1
 
@@ -160,7 +161,7 @@ column to its dispatch chain as each `colN.ts` lands.
 | `remix.ts` | One four-beat motif per game plus the remix runner, so each Remix reuses its column's mechanics in the original order |
 | `screens.ts` | Boot, column/game menu, rank screen, dispatch to the column files |
 | `col1.ts` … `col10.ts` | One file per column: that column's four minigames and its Remix |
-| `main.ts` | Entry point |
+| `main.ts` | Entry point (keep it last in `pxt.json`'s `files`, so the engine's globals initialise first) |
 
 Static TypeScript only: no `Set`/`Map`, no regexp, no `async/await`, no
 `try/catch`. Charts are generated on the fly inside the game loop, so only the
