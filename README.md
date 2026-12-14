@@ -7,7 +7,9 @@ with the speaker for the rhythm and A / B as the only controller.
 
 ## Open it
 
-- Quickest: <https://makecode.microbit.org/#github:feeltipapp/Rhythm-Heaven-fever>
+- **Play it right now:** <https://makecode.microbit.org/_JYPgfxf4H96E> — opens the
+  published project with the simulator already running.
+- Quickest from the sources: <https://makecode.microbit.org/#github:feeltipapp/Rhythm-Heaven-fever>
   (Import → Import from GitHub, then the repo name).
 - Or open <https://makecode.microbit.org/> and import `rhythm-heaven-fever.mkcd`.
 - On hardware: press **Download** in MakeCode and drop the `.hex` onto the
