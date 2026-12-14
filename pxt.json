@@ -1,0 +1,21 @@
+{
+    "name": "rhythm-heaven-fever",
+    "version": "1.0.0",
+    "description": "Rhythm Heaven Fever demake for the BBC micro:bit - all ten columns",
+    "dependencies": {
+        "core": "*",
+        "music": "*"
+    },
+    "files": [
+        "rhythm.ts",
+        "remix.ts",
+        "col1.ts",
+        "screens.ts",
+        "main.ts",
+        "README.md"
+    ],
+    "supportedTargets": [
+        "microbit"
+    ],
+    "preferredEditor": "tsprj"
+}

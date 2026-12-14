@@ -1,0 +1,93 @@
+# Rhythm Heaven Fever — micro:bit
+
+A playable demake of *Rhythm Heaven Fever* (Wii, 2011) for the BBC micro:bit,
+written in MakeCode Static TypeScript. All ten columns of the original game are
+adapted — four minigames and one Remix per column — using the 5×5 LED matrix for
+the visuals, the speaker/buzzer for the rhythm cues, and the A / B / A+B buttons
+as the only controller.
+
+Everything is one MakeCode project: open `pxt.json` at
+[makecode.microbit.org](https://makecode.microbit.org) (**Import → Import File**,
+or drag the `pxt.json` into the editor) and press **Download**.
+
+## Controls
+
+| Screen | A | B | A+B | Shake |
+| --- | --- | --- | --- | --- |
+| Column picker | next column | previous column | enter column | — |
+| Game picker | next game | previous game | **play** | back to columns |
+| In a game | hit (or shake the tambourine, pump, flip…) | alternate hit in two-button games | heavy hit / hold / pose | — |
+
+In a game, a short low click plays under every press so you can hear your own
+timing. Each minigame opens with a four-beat count-in (four LEDs filling in) at
+its own tempo, exactly like the original's count-in.
+
+## Ranks
+
+Every target is graded by how close the press (or the release, for holds) is to
+the beat: ±55 ms is clean, ±110 ms is early/late, ±180 ms still counts, anything
+else is a miss; stray presses cost a little too. The chart is then scored 0–100:
+
+| Score | Rank |
+| --- | --- |
+| 90–100 | **Superb** |
+| 70–89 | **OK** |
+| below 70 | **Try Again** |
+
+## Columns
+
+| Column | Minigames | Remix |
+| --- | --- | --- |
+| 1 | Hole in One, Screwbot Factory, See-Saw, Double Date | Remix 1 |
+| 2 | Fork Lifter, Tambourine, Board Meeting, Monkey Watch | Remix 2 |
+| 3 | Working Dough, Built to Scale, Air Rally, Figure Fighter | Remix 3 |
+| 4 | Ringside, Packing Pests, Micro-Row, Samurai Slice | Remix 4 |
+| 5 | Catch of the Day, Flipper-Flop, Exhibition Match, Flock Step | Remix 5 |
+| 6 | Launch Party, Donk-Donk, Bossa Nova, Love Rap | Remix 6 |
+| 7 | Tap Troupe, Shrimp Shuffle, Cheer Readers, Karate Man | Remix 7 |
+| 8 | Samurai Slice 2, Working Dough 2, Built to Scale 2, Double Date 2 | Remix 8 |
+| 9 | Love Rap 2, Cheer Readers 2, Hole in One 2, Screwbot Factory 2 | Remix 9 |
+| 10 | Figure Fighter 2, Micro-Row 2, Packing Pests 2, Karate Man 2 | Remix 10 |
+
+Columns are shipped one commit at a time; `screens.ts` bumps `COLS` and adds the
+column to its dispatch chain as each `colN.ts` lands.
+
+### Column 1 — Set 1
+
+| Game | Tempo | Original mechanic | On the micro:bit |
+| --- | --- | --- | --- |
+| Hole in One | 115 BPM | Monkey's two-beat cue, Mandrill's four-beat cue, swing on the ball | Ball rolls in from the right; press **A** as it reaches the golfer. Cue notes: "one, two" / "one, two, hoi!" |
+| Screwbot Factory | 105 BPM | Grab with the claw, screw grey bots 3 beats and white bots 2 | Hold **A+B** as the robot arrives, release after the dots run out (3 grey, 2 white). Cue: low thud (grey) or high double beep (white) |
+| See-Saw | 120 → 140 BPM | Jump, land and launch your partner; inner/outer jumps take 1 or 2 beats | Press **A** on the landing; the partner's stomp is the cue. Tempo jumps to 140 for the fast half |
+| Double Date | 75 BPM | Kick balls away: footballs bounce 3×, basketballs 2×, soccer 1× | Press **A** as the ball reaches you; count the bounce thuds |
+| Remix 1 | 130 BPM | Tropical medley of Set 1 | Same four mechanics, in the original game order |
+
+## Files
+
+| File | What is in it |
+| --- | --- |
+| `rhythm.ts` | Engine: button capture with A+B merging, beat grid, LED/tone helpers, cue lists, targets, grading, `runScene()` |
+| `remix.ts` | One four-beat motif per game plus the remix runner, so each Remix reuses its column's mechanics in the original order |
+| `screens.ts` | Boot, column/game menu, rank screen, dispatch to the column files |
+| `col1.ts` … `col10.ts` | One file per column: that column's four minigames and its Remix |
+| `main.ts` | Entry point |
+
+Static TypeScript only: no `Set`/`Map`, no regexp, no `async/await`, no
+`try/catch`. Charts are generated on the fly inside the game loop, so only the
+target lists and a few cue tables are held in RAM.
+
+## Research
+
+The column line-up, the mechanics and the remix game orders were verified against
+the *Rhythm Heaven Fever* wiki (per-game gameplay and controls) and the
+GameFAQs guide by Bazzoka_Kirby (per-game "Order of Games" for Remix 1–10).
+Tempos are the published BPM for each game where available.
+
+Sources:
+
+- <https://rhythmheaven.fandom.com/wiki/Rhythm_Heaven_Fever>
+- <https://gamefaqs.gamespot.com/wii/609557-rhythm-heaven-fever/faqs/63962>
+- <https://makecode.microbit.org/reference/music/play-tone>
+
+*Rhythm Heaven Fever* is © Nintendo / TNX. This is a fan-made rhythm exercise
+built for the micro:bit, not a port and not affiliated with Nintendo.

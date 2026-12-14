@@ -1,0 +1,181 @@
+/* ============================================================
+ *  Rhythm Heaven Fever - micro:bit demake
+ *  screens.ts - boot, menu, results and dispatch
+ *
+ *  Menu:   A = next, B = back, A+B = choose, shake = up a level
+ *  Column screen -> game screen -> play -> rank screen
+ * ============================================================ */
+
+const COLS = 1          // columns shipped so far (bumped per commit)
+const PER_COL = 5       // 4 games + the column's Remix
+
+let selCol = 0
+let selIdx = 0
+let menuMode = 0        // 0 = column picker, 1 = game picker
+let menuCursor = 0
+let shakeFlag = 0
+
+/* ---------- 5x5 pattern helpers ---------- */
+
+function showPattern(a: string, b: string, c: string, d: string, e: string) {
+    basic.clearScreen()
+    drawRow(0, a)
+    drawRow(1, b)
+    drawRow(2, c)
+    drawRow(3, d)
+    drawRow(4, e)
+}
+
+function drawRow(y: number, r: string) {
+    let i = 0
+    while (i < 5 && i < r.length) {
+        if (r.charAt(i) == "#") {
+            led.plot(i, y)
+        }
+        i += 1
+    }
+}
+
+/* ---------- dispatch ---------- */
+
+function entryName(col: number, idx: number): string {
+    if (col == 0) {
+        return nameCol1(idx)
+    }
+    return "?"
+}
+
+function entryIcon(col: number, idx: number) {
+    if (col == 0) {
+        iconCol1(idx)
+        return
+    }
+    showPattern("#####", "#...#", "#...#", "#...#", "#####")
+}
+
+function playEntry(col: number, idx: number): number {
+    curGame = col * PER_COL + idx
+    if (col == 0) {
+        return playCol1(idx)
+    }
+    return 0
+}
+
+/* Called by runScene() for every step of the running chart. */
+function drawScene(s: number, base: number) {
+    let col = Math.floor(curGame / PER_COL)
+    let idx = curGame % PER_COL
+    if (col == 0) {
+        drawCol1(idx, s, base)
+        return
+    }
+    basic.clearScreen()
+}
+
+/* ---------- input for the menu ---------- */
+
+function waitMenu(): number {
+    resetInput()
+    menuCursor = 0
+    let choice = -1
+    while (choice < 0) {
+        basic.pause(20)
+        classifyPressed(input.runningTime() - 55)
+        while (menuCursor < prM.length) {
+            let m = prM[menuCursor]
+            menuCursor += 1
+            if (m == 3) {
+                choice = 3
+            } else if (m == 1) {
+                choice = 1
+            } else if (m == 2) {
+                choice = 2
+            }
+            if (choice >= 0) {
+                break
+            }
+        }
+        if (shakeFlag == 1) {
+            shakeFlag = 0
+            choice = 9
+        }
+    }
+    basic.pause(140)
+    return choice
+}
+
+/* ---------- screens ---------- */
+
+function showColumnScreen() {
+    basic.showString("COL " + (selCol + 1))
+    clr()
+    let i = 0
+    while (i <= selCol) {
+        px(i % 5, 1 + Math.floor(i / 5) * 2)
+        i += 1
+    }
+}
+
+function showEntryScreen() {
+    entryIcon(selCol, selIdx)
+    basic.pause(260)
+    basic.showString(entryName(selCol, selIdx))
+    basic.showString("" + (selIdx + 1) + "/" + PER_COL)
+}
+
+function showResult(score: number) {
+    if (score >= 90) {
+        showPattern("..#..", ".###.", "#####", ".###.", "..#..")
+        basic.showString("SUPERB")
+    } else if (score >= 70) {
+        showPattern("#...#", "#...#", ".....", "#...#", ".###.")
+        basic.showString("OK")
+    } else {
+        showPattern("#...#", ".#.#.", "..#..", ".#.#.", "#...#")
+        basic.showString("TRY AGAIN")
+    }
+    basic.showString("" + score)
+    basic.pause(600)
+}
+
+function main() {
+    music.setVolume(150)
+    installInput()
+    input.onGesture(Gesture.Shake, function () {
+        shakeFlag = 1
+    })
+    showPattern("#####", ".#.#.", "..#..", ".#.#.", "#####")
+    basic.showString("RHYTHM FEVER")
+    basic.showString("A NEXT  B BACK  A+B GO  SHAKE UP")
+    selCol = 0
+    selIdx = 0
+    while (true) {
+        if (menuMode == 0) {
+            showColumnScreen()
+        } else {
+            showEntryScreen()
+        }
+        let c = waitMenu()
+        if (menuMode == 0) {
+            if (c == 1) {
+                selCol = (selCol + 1) % COLS
+            } else if (c == 2) {
+                selCol = (selCol + COLS - 1) % COLS
+            } else if (c == 3) {
+                menuMode = 1
+                selIdx = 0
+            }
+        } else {
+            if (c == 1) {
+                selIdx = (selIdx + 1) % PER_COL
+            } else if (c == 2) {
+                selIdx = (selIdx + PER_COL - 1) % PER_COL
+            } else if (c == 9) {
+                menuMode = 0
+            } else if (c == 3) {
+                let score = playEntry(selCol, selIdx)
+                showResult(score)
+            }
+        }
+    }
+}
