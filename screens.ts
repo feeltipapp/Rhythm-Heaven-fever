@@ -273,8 +273,7 @@ function main() {
         shakeFlag = 1
     })
     showPattern("#####", ".#.#.", "..#..", ".#.#.", "#####")
-    basic.showString("RHYTHM FEVER")
-    basic.showString("A NEXT  B BACK  A+B GO  SHAKE UP")
+    basic.pause(300)
     selCol = 0
     selIdx = 0
     while (true) {
