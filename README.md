@@ -132,6 +132,16 @@ column to its dispatch chain as each `colN.ts` lands.
 | Double Date 2 | 85 BPM | More balls, half of them on the offbeat | **A** as each ball lands, from the bounce cues |
 | Remix 8 | 140 BPM | Medley of Set 8 and the earlier games it calls back to | Same mechanics, in the original game order |
 
+### Column 9 — Set 9
+
+| Game | Tempo | Original mechanic | On the micro:bit |
+| --- | --- | --- | --- |
+| Love Rap 2 | 115 BPM | More commands, faster delivery | **A** right after each phrase, including the short "fo' sho'" |
+| Cheer Readers 2 | 135 BPM | The museum cheer, with more flips | **A** per flip, hold **A+B** for the book-open |
+| Hole in One 2 | 130 BPM | Faster balls, runs of shots, offbeat Mandrill throws | **A** on the ball; the faster shots come one beat apart |
+| Screwbot Factory 2 | 110 BPM | More robots, lights cutting out | Same **A+B** hold and release, more robots; the cue tones carry you when the screen dims |
+| Remix 9 | 150 BPM | Medley that calls back to Sets 2, 4, 7 and 9 | Same mechanics, in the original game order |
+
 ## Files
 
 | File | What is in it |
