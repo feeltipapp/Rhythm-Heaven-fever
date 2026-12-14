@@ -92,6 +92,16 @@ column to its dispatch chain as each `colN.ts` lands.
 | Samurai Slice | 140 BPM | Slice one spirit with a swing, clear a group with a whirlwind | **A** for singles, hold **A+B** for the whirlwind |
 | Remix 4 | 140 BPM | Traditional-Japanese medley of Set 4 | Same four mechanics, in the original game order |
 
+### Column 5 — Set 5
+
+| Game | Tempo | Original mechanic | On the micro:bit |
+| --- | --- | --- | --- |
+| Catch of the Day | 110 BPM | Three fish with different nibble patterns before they bite | Strike with **A** on the bite: two nibbles (orange), three nibbles and a pause (yellow), four licks and an offbeat bite (blue) |
+| Flipper-Flop | 120 BPM | March with the team, then roll on the captain's count | **A** every beat; the roll count is **A+B** presses |
+| Exhibition Match | 110 BPM | The pitch disappears behind the curtain for five beats | Swing **A** five beats after the throw |
+| Flock Step | 120 BPM | March, then flap over the gap after the "tweet … squawk" cue | **A** to step, hold **A+B** for one beat to jump |
+| Remix 5 | 125 BPM | Prehistoric medley of Set 5 | Same four mechanics, in the original game order |
+
 ## Files
 
 | File | What is in it |
