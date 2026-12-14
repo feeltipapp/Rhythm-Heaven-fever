@@ -62,6 +62,16 @@ column to its dispatch chain as each `colN.ts` lands.
 | Double Date | 75 BPM | Kick balls away: footballs bounce 3×, basketballs 2×, soccer 1× | Press **A** as the ball reaches you; count the bounce thuds |
 | Remix 1 | 130 BPM | Tropical medley of Set 1 | Same four mechanics, in the original game order |
 
+### Column 2 — Set 2
+
+| Game | Tempo | Original mechanic | On the micro:bit |
+| --- | --- | --- | --- |
+| Fork Lifter | 130 BPM | Peas are flicked from across the table and take three beats to arrive | Skewer with **A** as the pea lands on the fork; singles, eighth-note runs, triple stabs and one hamburger |
+| Tambourine | 149 BPM | Simon says: the monkey plays seven notes, you copy them | Shake = **A**, smack = **A+B**; phrases are seven shakes or four shakes and three smacks |
+| Board Meeting | 170 BPM | Plan A stops one executive at a time, Plan B stops everyone together after "one, two, three" | Stop the spinning chair with **A** as your turn comes, or a beat after the assistant's count |
+| Monkey Watch | 160 BPM | Yellow monkeys on every other beat, the purple pair on two offbeats | **A** for the high-five; the "ooki oo ki ki" cue means two offbeat slaps |
+| Remix 2 | 151 BPM | Hard-rock medley of Set 2 | Same four mechanics, in the original game order |
+
 ## Files
 
 | File | What is in it |
