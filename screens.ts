@@ -6,7 +6,7 @@
  *  Column screen -> game screen -> play -> rank screen
  * ============================================================ */
 
-const COLS = 9          // columns shipped so far (bumped per commit)
+const COLS = 10         // columns shipped so far (bumped per commit)
 const PER_COL = 5       // 4 games + the column's Remix
 
 let selCol = 0
@@ -66,6 +66,9 @@ function entryName(col: number, idx: number): string {
     if (col == 8) {
         return nameCol9(idx)
     }
+    if (col == 9) {
+        return nameCol10(idx)
+    }
     return "?"
 }
 
@@ -106,6 +109,10 @@ function entryIcon(col: number, idx: number) {
         iconCol9(idx)
         return
     }
+    if (col == 9) {
+        iconCol10(idx)
+        return
+    }
     showPattern("#####", "#...#", "#...#", "#...#", "#####")
 }
 
@@ -137,6 +144,9 @@ function playEntry(col: number, idx: number): number {
     }
     if (col == 8) {
         return playCol9(idx)
+    }
+    if (col == 9) {
+        return playCol10(idx)
     }
     return 0
 }
@@ -179,6 +189,10 @@ function drawScene(s: number, base: number) {
     }
     if (col == 8) {
         drawCol9(idx, s, base)
+        return
+    }
+    if (col == 9) {
+        drawCol10(idx, s, base)
         return
     }
     basic.clearScreen()

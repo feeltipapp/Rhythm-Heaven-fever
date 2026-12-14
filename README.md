@@ -142,6 +142,16 @@ column to its dispatch chain as each `colN.ts` lands.
 | Screwbot Factory 2 | 110 BPM | More robots, lights cutting out | Same **A+B** hold and release, more robots; the cue tones carry you when the screen dims |
 | Remix 9 | 150 BPM | Medley that calls back to Sets 2, 4, 7 and 9 | Same mechanics, in the original game order |
 
+### Column 10 — Set 10
+
+| Game | Tempo | Original mechanic | On the micro:bit |
+| --- | --- | --- | --- |
+| Figure Fighter 2 | 150 BPM | The champ's workout: longer combos, a fast one-two | **A** on every punch, including the offbeat jab |
+| Micro-Row 2 | 140 BPM | A new double stroke joins the single and triple strokes | **A** on the beat and the offbeat after the "fwoop-fwoop" cue |
+| Packing Pests 2 | 150 BPM | Syncopated shift: candy on the offbeat, spider on the beat | **A+B** for the candy, **A** for the spider, with the "!" cue for the double |
+| Karate Man 2 | 120 BPM | Slower, longer, more offbeat pots | **A** per pot, hold **A+B** from "pa" to "POW" |
+| Remix 10 | 160 BPM | The final remix: every game in the original 31-segment order | Same mechanics, straight through — the last test |
+
 ## Files
 
 | File | What is in it |
