@@ -1,8 +1,10 @@
 /* ============================================================
  *  Column 6 (Set 6)
- *  Launch Party / Donk-Donk / Bossa Nova / Love Rap + Remix 6
+ *
+ *  Charts are strings: one character per grid step.
+ *    .  rest      a  A tap      h  heavy tap (B or A+B)
+ *    H  hold      r  release    c  cue tone
  * ============================================================ */
-
 function nameCol6(idx: number): string {
     if (idx == 0) {
         return "LAUNCH"
@@ -49,190 +51,66 @@ function playCol6(idx: number): number {
     return remix6()
 }
 
-function drawCol6(idx: number, s: number, base: number) {
-    if (idx == 0) {
-        launchDraw(s)
-    } else if (idx == 1) {
-        donkDraw(s)
-    } else if (idx == 2) {
-        bossaDraw(s)
-    } else if (idx == 3) {
-        rapDraw(s)
-    } else {
-        drawRemix(s)
-    }
-}
-
-/* ---------- Launch Party (120 BPM) ----------
- * Four rockets, four countdowns: red from 3, party popper from 5, bell
- * from 7 and the bowling pin from 1 with a long wait. Launch (A) at 0. */
+/* ---------- Launch Party ---------- */
+const H6_0: string[] = [
+    "..........a...........a...........a.............a......." +
+    "..a.."
+]
+const C6_0: string[] = [
+    "....c.c.c.......ccccc.......ccccccc.....c.....c.....c.c." +
+    "c...."
+]
 function launchParty(): number {
-    beginPlay(60000 / 120 / 2)
-    let base = countIn(2)
-    let b = 2
-    cueNote(base + b * 2, DING, 40)
-    cueNote(base + (b + 1) * 2, DING, 40)
-    cueNote(base + (b + 2) * 2, DING, 55)
-    note(base + (b + 3) * 2, 1, 0)
-    // party popper: five quick counts
-    b = 8
-    let k = 0
-    while (k < 5) {
-        cueNote(base + b * 2 + k, DING, 25)
-        k += 1
-    }
-    note(base + (b + 3) * 2, 1, 0)
-    // bell rocket: seven quick counts
-    b = 14
-    k = 0
-    while (k < 7) {
-        cueNote(base + b * 2 + k, TOCK, 20)
-        k += 1
-    }
-    note(base + (b + 3) * 2, 1, 0)
-    // bowling pin: one ding and a long wait
-    b = 20
-    cueNote(base + b * 2, DING, 60)
-    note(base + (b + 4) * 2, 1, 0)
-    // a last red rocket
-    b = 26
-    cueNote(base + b * 2, DING, 40)
-    cueNote(base + (b + 1) * 2, DING, 40)
-    cueNote(base + (b + 2) * 2, DING, 55)
-    note(base + (b + 3) * 2, 1, 0)
-    return runScene(base, base + 34 * 2)
+    return playChart(H6_0, C6_0, [250], 2, 2)
 }
 
-function launchDraw(s: number) {
-    px(2, 3)
-    px(1, 4)
-    px(3, 4)
-    approach(s, 1, 5)
-}
-
-/* ---------- Donk-Donk (125 BPM) ----------
- * The alien calls the rhythm: "donk-donk" is two hits (beat, offbeat),
- * "deet-deet-daah" is three. */
+/* ---------- Donk-Donk ---------- */
+const H6_1: string[] = [
+    "....aa......aa......aa......aaa.....aa......aa.."
+]
+const C6_1: string[] = [
+    "..c.c.....c.c.....c.c.....c.ccc...c.c.....c.c..."
+]
 function donkDonk(): number {
-    beginPlay(60000 / 125 / 2)
-    let base = countIn(2)
-    let b = 2
-    let i = 0
-    while (i < 3) {
-        cueNote(base + b * 2, OOK, 40)
-        note(base + b * 2, 1, 0)
-        note(base + b * 2 + 1, 1, 0)
-        b += 4
-        i += 1
-    }
-    cueNote(base + b * 2, VOICE1, 35)
-    cueNote(base + b * 2 + 1, VOICE2, 35)
-    cueNote(base + (b + 1) * 2, VOICE3, 45)
-    note(base + b * 2, 1, 0)
-    note(base + b * 2 + 1, 1, 0)
-    note(base + (b + 1) * 2, 1, 0)
-    b += 4
-    i = 0
-    while (i < 2) {
-        cueNote(base + b * 2, OOK, 40)
-        note(base + b * 2, 1, 0)
-        note(base + b * 2 + 1, 1, 0)
-        b += 4
-        i += 1
-    }
-    return runScene(base, base + b * 2 + 2)
+    return playChart(H6_1, C6_1, [240], 2, 4)
 }
 
-function donkDraw(s: number) {
-    px(0, 3)
-    px(2, 3)
-    px(4, 3)
-    approach(s, 1, 4)
-}
-
-/* ---------- Bossa Nova (110 BPM) ----------
- * Bump the cube on the left, then the two-ball string on the right
- * (beat plus offbeat) after the "turn" cue. */
+/* ---------- Bossa Nova ---------- */
+const H6_2: string[] = [
+    "....a...a...a...a.......aa..aa..aa......aa.."
+]
+const C6_2: string[] = [
+    "...c...c...c...c....c..c...c...c....c..c...."
+]
 function bossaNova(): number {
-    beginPlay(60000 / 110 / 2)
-    let base = countIn(2)
-    let b = 2
-    let i = 0
-    while (i < 4) {
-        cueNote(base + b * 2 - 1, HUM, 30)
-        note(base + b * 2, 1, 0)
-        b += 2
-        i += 1
-    }
-    cueNote(base + b * 2, VOICE3, 45)          // "turn!"
-    b += 2
-    i = 0
-    while (i < 3) {
-        cueNote(base + b * 2 - 1, HUM, 30)
-        note(base + b * 2, 1, 0)
-        note(base + b * 2 + 1, 1, 0)
-        b += 2
-        i += 1
-    }
-    cueNote(base + b * 2, VOICE3, 45)          // "spin!"
-    b += 2
-    note(base + b * 2, 1, 0)
-    note(base + b * 2 + 1, 1, 0)
-    return runScene(base, base + b * 2 + 4)
+    return playChart(H6_2, C6_2, [273], 2, 4)
 }
 
-function bossaDraw(s: number) {
-    dots(4, 5)
-    px(2, 2)
-    approach(s, 2, 4)
-}
-
-/* ---------- Love Rap (110 BPM) ----------
- * MC Adore drops a phrase; repeat it back with A one beat later. */
+/* ---------- Love Rap ---------- */
+const H6_3: string[] = [
+    "........a.........a.........a.......a...........a......." +
+    "a.........a.."
+]
+const C6_3: string[] = [
+    "....cc........cc........cc........c.......ccc.......cc.." +
+    "......cc....."
+]
 function loveRap(): number {
-    beginPlay(60000 / 110 / 2)
-    let base = countIn(2)
-    let b = 2
-    let i = 0
-    while (i < 3) {
-        cueNote(base + b * 2, VOICE1, 45)
-        cueNote(base + b * 2 + 1, VOICE2, 30)
-        note(base + (b + 2) * 2, 1, 0)
-        b += 5
-        i += 1
-    }
-    // "fo' sho'" (short)
-    cueNote(base + b * 2, VOICE2, 30)
-    note(base + b * 2 + 2, 1, 0)
-    b += 4
-    // "all about you" (long)
-    cueNote(base + b * 2, VOICE1, 40)
-    cueNote(base + b * 2 + 1, VOICE2, 40)
-    cueNote(base + (b + 1) * 2, VOICE1, 40)
-    note(base + (b + 3) * 2, 1, 0)
-    b += 5
-    i = 0
-    while (i < 2) {
-        cueNote(base + b * 2, VOICE1, 45)
-        cueNote(base + b * 2 + 1, VOICE2, 30)
-        note(base + (b + 2) * 2, 1, 0)
-        b += 5
-        i += 1
-    }
-    return runScene(base, base + b * 2 + 2)
+    return playChart(H6_3, C6_3, [273], 2, 0)
 }
 
-function rapDraw(s: number) {
-    px(4, 3)
-    px(4, 1)
-    px(3, 2)
-    approach(s, 2, 4)
-}
-
-/* ---------- Remix 6 (130 BPM) ----------
- * Original order: Love Rap, Donk-Donk, Love Rap, Donk-Donk, Bossa Nova,
- * Love Rap, Launch Party, ... */
+/* ---------- Remix 6 ---------- */
+const H6_4: string[] = [
+    "....a...aa..aa......a...aa..aa....a.aa......a.........a." +
+    "....a.........a.....a.........a.....a.........a.aa..aa.." +
+    "......a.aa..aa....a.aa........a...a.aa........a.."
+]
+const C6_4: string[] = [
+    "c.....c...c.....c.....c...c.....c..c....c.......c.c.c..." +
+    "c.......c.c.c...c.......c.c.c...c.......c.c.c..c..c....." +
+    "c.c.c..c..c.....c..c....c.c.c...c..c....c.c.c...."
+]
 function remix6(): number {
-    let segs = [K_RAP, K_DONK, K_RAP, K_DONK, K_BOSSA, K_RAP, K_LAUNCH, K_RAP, K_LAUNCH, K_RAP, K_LAUNCH, K_RAP, K_LAUNCH, K_DONK, K_LAUNCH, K_DONK, K_BOSSA, K_LAUNCH, K_BOSSA, K_LAUNCH]
-    return runRemix(130, segs, 2)
+    return playChart(H6_4, C6_4, [231], 2, 2)
 }
+

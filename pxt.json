@@ -1,14 +1,13 @@
 {
     "name": "rhythm-heaven-fever",
-    "version": "1.0.0",
-    "description": "Rhythm Heaven Fever demake for the BBC micro:bit - all ten columns",
+    "version": "2.0.0",
+    "description": "Rhythm Heaven Fever demake for the BBC micro:bit - all ten columns, 50 games",
     "dependencies": {
-        "core": "*",
-        "music": "*"
+        "core": "*"
     },
     "files": [
         "rhythm.ts",
-        "remix.ts",
+        "screens.ts",
         "col1.ts",
         "col2.ts",
         "col3.ts",
@@ -19,12 +18,15 @@
         "col8.ts",
         "col9.ts",
         "col10.ts",
-        "screens.ts",
         "main.ts",
         "README.md"
     ],
     "supportedTargets": [
         "microbit"
     ],
+    "targetVersions": {
+        "target": "9.0.13",
+        "pxt": "13.0.10"
+    },
     "preferredEditor": "tsprj"
 }
