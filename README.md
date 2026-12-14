@@ -6,9 +6,19 @@ adapted — four minigames and one Remix per column — using the 5×5 LED matri
 the visuals, the speaker/buzzer for the rhythm cues, and the A / B / A+B buttons
 as the only controller.
 
-Everything is one MakeCode project: open `pxt.json` at
-[makecode.microbit.org](https://makecode.microbit.org) (**Import → Import File**,
-or drag the `pxt.json` into the editor) and press **Download**.
+Everything is one MakeCode project. The quickest way in is the GitHub import:
+open <https://makecode.microbit.org/#github:feeltipapp/Rhythm-Heaven-fever>
+(or **Import → Import from GitHub** and give the repo), sign in with GitHub if
+it asks, and the whole project loads ready to build.
+
+From the command line, with the PXT CLI: `pxt target microbit`, then
+`pxt install`, then `pxt build` to produce `built/binary.hex`.
+
+### Hardware
+
+Works on the original micro:bit and on the V2. The V2's built-in speaker plays
+the cues directly; on a V1, plug headphones or a buzzer into pin 0 (that is the
+pin `music` uses by default).
 
 ## Controls
 
@@ -16,7 +26,7 @@ or drag the `pxt.json` into the editor) and press **Download**.
 | --- | --- | --- | --- | --- |
 | Column picker | next column | previous column | enter column | — |
 | Game picker | next game | previous game | **play** | back to columns |
-| In a game | hit (or shake the tambourine, pump, flip…) | alternate hit in two-button games | heavy hit / hold / pose | — |
+| In a game | hit (or shake the tambourine, pump, flip…) | — | heavy hit / hold / pose | — |
 
 In a game, a short low click plays under every press so you can hear your own
 timing. Each minigame opens with a four-beat count-in (four LEDs filling in) at
