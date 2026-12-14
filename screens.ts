@@ -233,6 +233,7 @@ function waitMenu(): number {
 /* ---------- screens ---------- */
 
 function showColumnScreen() {
+    shakeFlag = 0
     basic.showString("COL " + (selCol + 1))
     clr()
     let i = 0
@@ -243,6 +244,7 @@ function showColumnScreen() {
 }
 
 function showEntryScreen() {
+    shakeFlag = 0
     entryIcon(selCol, selIdx)
     basic.pause(260)
     basic.showString(entryName(selCol, selIdx))
