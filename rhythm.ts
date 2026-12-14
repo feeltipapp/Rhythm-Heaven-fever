@@ -272,7 +272,7 @@ const FONT5: string[] = [
 
 function drawRowAt(x0: number, y: number, r: string) {
     let i = 0
-    while (i < 3 && i < r.length) {
+    while (i < r.length) {
         if (r.charAt(i) == "#") {
             px(x0 + i, y)
         }
