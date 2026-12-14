@@ -82,6 +82,16 @@ column to its dispatch chain as each `colN.ts` lands.
 | Figure Fighter | 140 BPM | Pump the doll on each punch: jab, "one-two", "go go go" | **A** on every punch; combos add the offbeat and a third hit |
 | Remix 3 | 130 BPM | Kitchen-themed medley of Set 3 | Same four mechanics, in the original game order |
 
+### Column 4 — Set 4
+
+| Game | Tempo | Original mechanic | On the micro:bit |
+| --- | --- | --- | --- |
+| Ringside | 125 BPM | Answer the reporter, flex twice, pose for the photographers | **A** to nod, **A A** to flex (first hit on the offbeat), **A+B** to pose |
+| Packing Pests | 140 BPM | Catch candy, slap spiders away; "double up" throws one candy and two spiders | **A+B** catches the candy on the beat, **A** slaps the spider on the offbeat |
+| Micro-Row | 130 BPM | Keep the beat with the other microbes; a bell cue means three strokes | **A** every other beat, three in a row after the cue |
+| Samurai Slice | 140 BPM | Slice one spirit with a swing, clear a group with a whirlwind | **A** for singles, hold **A+B** for the whirlwind |
+| Remix 4 | 140 BPM | Traditional-Japanese medley of Set 4 | Same four mechanics, in the original game order |
+
 ## Files
 
 | File | What is in it |
