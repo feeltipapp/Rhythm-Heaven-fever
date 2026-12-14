@@ -302,6 +302,12 @@ function main() {
             } else if (c == 3) {
                 let score = playEntry(selCol, selIdx)
                 showResult(score)
+                if (selIdx < PER_COL - 1) {
+                    selIdx += 1
+                } else {
+                    selCol = (selCol + 1) % COLS
+                    selIdx = 0
+                }
             }
         }
     }
