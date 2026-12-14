@@ -122,6 +122,16 @@ column to its dispatch chain as each `colN.ts` lands.
 | Karate Man | 130 BPM | Punch pots, "hit 3!", the offbeat "!!" pot, and the barrel combo | **A** per pot, hold **A+B** from "pa" and release on "POW" |
 | Remix 7 | 130 BPM | Space medley of Set 7 | Same four mechanics, in the original game order |
 
+### Column 8 — Set 8
+
+| Game | Tempo | Original mechanic | On the micro:bit |
+| --- | --- | --- | --- |
+| Samurai Slice 2 | 155 BPM | The second version: more spirits, faster, bigger groups | **A** for singles, hold **A+B** for the whirlwind; three group attacks |
+| Working Dough 2 | 135 BPM | Shorter phrases, but offbeats in almost every one | **A** / **A+B** orb by orb, with the extra hit between beats |
+| Built to Scale 2 | 150 BPM | Three widgets a set, first peg on the offbeat | **A** takes, **A+B** launches, three pegs per set |
+| Double Date 2 | 85 BPM | More balls, half of them on the offbeat | **A** as each ball lands, from the bounce cues |
+| Remix 8 | 140 BPM | Medley of Set 8 and the earlier games it calls back to | Same mechanics, in the original game order |
+
 ## Files
 
 | File | What is in it |
