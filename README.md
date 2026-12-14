@@ -102,6 +102,16 @@ column to its dispatch chain as each `colN.ts` lands.
 | Flock Step | 120 BPM | March, then flap over the gap after the "tweet … squawk" cue | **A** to step, hold **A+B** for one beat to jump |
 | Remix 5 | 125 BPM | Prehistoric medley of Set 5 | Same four mechanics, in the original game order |
 
+### Column 6 — Set 6
+
+| Game | Tempo | Original mechanic | On the micro:bit |
+| --- | --- | --- | --- |
+| Launch Party | 120 BPM | Four rockets with four different countdowns | **A** at zero: red counts 3 beats, the popper and bell count fast, the bowling pin makes you wait |
+| Donk-Donk | 125 BPM | Two tuning-fork rhythms: "donk-donk" and "deet-deet-daah" | **A** on the beat then the offbeat, or three hits for the second rhythm |
+| Bossa Nova | 110 BPM | Bump a cube, then a two-ball string on the other side | **A** on the beat; the right side adds the offbeat |
+| Love Rap | 110 BPM | Copy MC Adore's phrase back at her | **A** one beat after each phrase |
+| Remix 6 | 130 BPM | Carnival medley of Set 6 | Same four mechanics, in the original game order |
+
 ## Files
 
 | File | What is in it |
